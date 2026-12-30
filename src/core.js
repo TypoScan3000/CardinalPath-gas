@@ -36,7 +36,7 @@ var document = window.document,
     documentElement = document.documentElement;
 /*jshint +W079*/
 /**
- * GAS Sigleton
+ * GAS Singleton
  * @constructor
  */
 function GAS() {
@@ -60,7 +60,7 @@ function GAS() {
 /**
  * First standard Hook that is responsible to add next Hooks
  *
- * _addHook calls always reurn false so they don't get pushed to _gaq
+ * _addHook calls always return false so they don't get pushed to _gaq
  * @param {string} fn The function you wish to add a Hook to.
  * @param {function()} cb The callback function to be appended to hooks.
  * @return {boolean} Always false.
@@ -78,11 +78,11 @@ GAS.prototype._addHook = function (fn, cb) {
 /**
  * Construct the correct account name to be used on _gaq calls.
  *
- * The account name for the first unamed account pushed to _gas is the standard
+ * The account name for the first unnamed account pushed to _gas is the standard
  * account name. It's pushed without the account name to _gaq, so if someone
  * calls directly _gaq it works as expected.
  * @param {string} acct Account name.
- * @return {string} Correct account name to be used already with trailling dot.
+ * @return {string} Correct account name to be used already with trailing dot.
  */
 function _build_acct_name(acct) {
     return acct === _gas._default_tracker ? '' : acct + '.';
@@ -138,7 +138,7 @@ GAS.prototype._execute = function () {
                 try {
                     repl_sub = hooks[i].apply(self.gh, sub);
                     if (repl_sub === false) {
-                        // Returning false from a hook cancel the call
+                        // Returning false from a hook cancels the call
                         gaq_execute = false;
                     } else {
                         if (repl_sub && repl_sub.length > 0) {
@@ -170,7 +170,7 @@ GAS.prototype._execute = function () {
             }
             acct_name = acct_name || '_gas' +
                 String(self._accounts_length + 1);
-            // Force that the first unamed account is _gas1
+            // Force that the first unnamed account is _gas1
             if (typeof self._accounts['_gas1'] === 'undefined' &&
                 sindexOf.call(acct_name, '_gas') !== -1) {
                 acct_name = '_gas1';
@@ -179,7 +179,7 @@ GAS.prototype._execute = function () {
             self._accounts_length += 1;
             acct_name = _build_acct_name(acct_name);
             return_val = _gaq_push([acct_name + foo, sub[0]]);
-            // Must try t get the tracker if it's a _setAccount
+            // Must try to get the tracker if it's a _setAccount
             self.gh._setDummyTracker();
             return return_val;
         }
@@ -193,7 +193,7 @@ GAS.prototype._execute = function () {
             return _gaq_push(args);
         }
 
-        // If user provides account than trigger event for just that account.
+        // If user provides account then trigger event for just that account.
         var acc_foo;
         if (acct_name && self._accounts[acct_name]) {
             acc_foo = _build_acct_name(acct_name) + foo;
@@ -244,7 +244,7 @@ GAS.prototype.push = function () {
 /**
  * _gas main object.
  *
- * It's supposed to be used just like _gaq but here we extend it. In it's core
+ * It's supposed to be used just like _gaq but here we extend it. In its core
  * everything pushed to _gas is run through possible hooks and then pushed to
  * _gaq
  */

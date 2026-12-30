@@ -10,9 +10,9 @@
  */
 
 /**
- * get the form name for a specific elemet
+ * get the form name for a specific element
  *
- * @param {DOMElemet} el Dom Element.
+ * @param {DOMElement} el Dom Element.
  * @return {String} Form Name or Id.
  */
 function getFormName(el) {

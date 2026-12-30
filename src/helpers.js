@@ -35,7 +35,7 @@ GasHelper.prototype._setDummyTracker = function () {
  * Returns true if the element is found in the Array, false otherwise.
  *
  * @param {Array} obj Array to search at.
- * @param {object} item Item to search form.
+ * @param {object} item Item to search for.
  * @return {boolean} true if contains.
  */
 GasHelper.prototype.inArray = function (obj, item) {
@@ -52,16 +52,16 @@ GasHelper.prototype.inArray = function (obj, item) {
 /**
  * Cross Browser helper to addEventListener.
  *
- * ga_next.js currently have a _addEventListener directive. So _gas will
- * allways prefer that if available, and will use this one only as a fallback
+ * ga_next.js currently has a _addEventListener directive. So _gas will
+ * always prefer that if available, and will use this one only as a fallback
  *
  * @param {HTMLElement} obj The Element to attach event to.
- * @param {string} evt The event that will trigger the binded function.
+ * @param {string} evt The event that will trigger the bound function.
  * @param {function(event)} ofnc The function to bind to the element.
  * @param {boolean} bubble true if event should be fired at bubble phase.
  * Defaults to false. Works only on W3C compliant browser. MSFT don't support
  * it.
- * @return {boolean} true if it was successfuly binded.
+ * @return {boolean} true if it was successfully bound.
  */
 GasHelper.prototype._addEventListener = function (obj, evt, ofnc, bubble) {
     var fnc = function (event) {
@@ -102,7 +102,7 @@ GasHelper.prototype._addEventListener = function (obj, evt, ofnc, bubble) {
  * Cross Browser Helper to emulate jQuery.live
  *
  * Binds to the document root. Listens to all events of the specific type.
- * If event don't bubble it won't catch
+ * If event doesn't bubble it won't catch
  */
 GasHelper.prototype._liveEvent = function (tag, evt, ofunc) {
     var gh = this;

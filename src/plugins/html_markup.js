@@ -12,7 +12,7 @@
 /**
  * Sets Default pagename and Custom Vars based on Meta
  *
- * If a meta name='ga_vpv' is availalbe on the page use that as a page
+ * If a meta name='ga_vpv' is available on the page use that as a page
  * replacement if the pageview is not passed as parameter.
  *
  * If meta name="ga_custom_var" the 4 values for a custom var must be on

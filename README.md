@@ -61,7 +61,7 @@ So go check [official documentation][gajs] for the GA Tracker.
 
 [gajs]: http://code.google.com/apis/analytics/docs/gaJS/gaJSApi.html
 
-Additionally GAS support a couple more features.
+Additionally GAS supports a couple more features.
 
 ### \_gasTrackForms
 `_gas.push(['_gasTrackForms', opts])`
@@ -89,7 +89,7 @@ user views.
 `_gas.push(['_gasTrackOutboundLinks', opts])`
 
 This function will look for any outbound links on the current page and will
-trigger an event when the link is clicked. It bounds to the `mousedown` 
+trigger an event when the link is clicked. It binds to the `mousedown` 
 javascript event
 
 **parameters**
@@ -162,7 +162,7 @@ The embedding code should look like this:
 <iframe id="player_1" src="http://player.vimeo.com/video/7100569?api=1" width="540" height="304" frameborder="0" webkitallowfullscreen></iframe> 
 ```
 
-If you don't provide the `api` parameter than GAS will *force* a reload on the 
+If you don't provide the `api` parameter then GAS will *force* a reload on the 
 iframe adding this parameter. 
 
 **parameters**
@@ -190,7 +190,7 @@ The embedding code should look like this:
 <iframe width="640" height="510" src="http://www.youtube.com/embed/u1zgFlCw8Aw?enablejsapi=1" frameborder="0" allowfullscreen></iframe>
 ```
 
-If you don't provide the `enablejsapi` parameter than GAS will *force* a 
+If you don't provide the `enablejsapi` parameter then GAS will *force* a 
 reload on the iframe adding this parameter. 
 
 **parameters**
@@ -207,7 +207,7 @@ _gas.push(['_gasTrackYoutube', {
 }]);
 ```
 
-This will setup Youtube Video Tracking so that events will be fired at 25%, 50%, 75% and 90% in addition to the other standard events, 'play', 'pause', 'finish'.
+This will set up Youtube Video Tracking so that events will be fired at 25%, 50%, 75% and 90% in addition to the other standard events, 'play', 'pause', 'finish'.
 
 ### _gasMeta
 `_gas.push(['_gasMeta']);`
@@ -215,11 +215,11 @@ This will setup Youtube Video Tracking so that events will be fired at 25%, 50%,
 This function should be called before `_trackPageview`. It will look for
 Custom Variables as meta elements with `name="ga_custom_var"`. It will also
 look for metas with `name="ga_vpv"` to be used as virtual pagepaths for
-`_trackPageview`. Note that ga_vpv will only be aplied when `_trackPageview` is
+`_trackPageview`. Note that ga_vpv will only be applied when `_trackPageview` is
 called with no parameters.
 
 For metas to control customVars the parameters are the same as calling
-`_setCustomVar` but they are delimeted by a caret (^).
+`_setCustomVar` but they are delimited by a caret (^).
 
 eg:
 
@@ -250,7 +250,7 @@ eg:
 Will enable HTML markup to define events and social hits. It uses attributes
 for setting events and social actions.
 
-For events the required attributes are `x-ga-event-categoy` and
+For events the required attributes are `x-ga-event-category` and
 `x-ga-event-action`.
 
 eg:
@@ -284,11 +284,11 @@ eg:
 
 ## Other GAS Features
 
-GAS changes the behaiour of some functions that are defined on the [official documentation][gajs] to make it easier to implement some very common cases.
+GAS changes the behaviour of some functions that are defined on the [official documentation][gajs] to make it easier to implement some very common cases.
 
 ### Cross-domain 
 
-This feature help you implementing cross-domain setups. It will find and tag
+This feature helps you implement cross-domain setups. It will find and tag
 all links to other domains and mark them with the `_link` or `_linkByPost`
 function. You just need to push all domain names with `_setDomainName` and then
 call `_gasMultiDomain`
@@ -345,7 +345,7 @@ _gas.push(['custom._trackPageview']);
 
 ### Changing the Page Title
 
-GAS support changing the page title.
+GAS supports changing the page title.
 
 
 ``` javascript
@@ -358,7 +358,7 @@ _gas.push(['_trackPageview', {
 ### Hooks for \_gaq Functions
 
 Hooks are a handy feature if you want to monitor or change values of a call to
-one of the function from _gaq. You can use it as a filter to lowercase values,
+one of the functions from _gaq. You can use it as a filter to lowercase values,
 or to trigger events to another tool every time a pageView is fired. You can
 assign multiple Hooks.
 
@@ -380,7 +380,7 @@ page. This may be helpful for sites in asp, where lowercase and uppercase
 don't matter and will save you the work for creating a GA profile Filter.
 
 Here's another handy Hook for Events. Event values must always be integer
-values. The Hook bellow will try to round floats or convert strings to integers
+values. The Hook below will try to round floats or convert strings to integers
 when possible. This should avoid a bad value from canceling the Event.
 
 
@@ -411,7 +411,7 @@ equivalent value.
 
 ### In Page Analytics / Enhanced Link Attribution
 
-Add the following snippet before your `_gas.push(['_trackPageView])` call. Read Google's [In Page Analytics / Enhanced Link Attribution documentation][ela] for more information.
+Add the following snippet before your `_gas.push(['_trackPageview'])` call. Read Google's [In Page Analytics / Enhanced Link Attribution documentation][ela] for more information.
 
 ```javascript
 _gas.push(['_require', 'inpage_linkid', 

@@ -17,7 +17,7 @@ var _ytOpts;
 
 
 /**
- * Used to map each vid to a set of timeTriggers and it's pool timer
+ * Used to map each vid to a set of timeTriggers and its pool timer
  */
 var _ytPoolMaps = {};
 
@@ -105,7 +105,7 @@ function _ytError(event) {
 }
 
 /**
- * Looks for object/embed youtube videos and migrate them to the iframe method
+ * Looks for object/embed youtube videos and migrates them to the iframe method
  *  so it tries to track them
  */
 function _ytMigrateObjectEmbed() {

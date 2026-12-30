@@ -62,7 +62,7 @@ var _internal_domain;
  * _setDomainName Hook to add pushed domains to _external_domains if it doesn't
  * match current domain.
  *
- * This Hook let you call _setDomainName multiple times. So _gas will only
+ * This Hook lets you call _setDomainName multiple times. So _gas will only
  * apply the one that matches the current domain and the other ones will be
  * used to track external domains with cookie data.
  */
@@ -77,7 +77,7 @@ _gas.push(['_addHook', '_setDomainName', function (domainName) {
 /**
  * _addExternalDomainName Hook.
  *
- * This hook let you add external domains so that urls on current page to this
+ * This hook lets you add external domains so that urls on current page to this
  * domain are marked to send cookies.
  * You should use _setDomainName for this in most of the cases.
  */
@@ -112,7 +112,7 @@ function track_links(event_used) {
     for (i = 0; i < links.length; i++) {
         el = links[i];
         if (sindexOf.call(el.href, 'http') === 0) {
-            // Check to see if it's a internal link
+            // Check to see if it's an internal link
             if (el.hostname === internal ||
               sindexOf.call(el.hostname, _internal_domain) >= 0) {
                 continue;

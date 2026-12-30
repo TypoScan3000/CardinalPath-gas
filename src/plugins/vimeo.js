@@ -64,7 +64,7 @@ function _vimeoPostMessage(method, params, target) {
 
 
 /**
- * Flag that indicates if the global listener has been bind to the window
+ * Flag that indicates if the global listener has been bound to the window
  * @type {boolean}
  */
 var _has_vimeo_window_event = false;

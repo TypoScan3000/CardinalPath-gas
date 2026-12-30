@@ -12,7 +12,7 @@
 var _maxScrollOpts;
 
 /**
- * Get current browser viewpane heigtht
+ * Get current browser viewpane height
  *
  * @return {number} height.
  */
